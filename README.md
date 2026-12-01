@@ -1,20 +1,36 @@
 # OmniBreaker — Sub-Second Cross-Chain DeFi Circuit Breaker
 
-> Built for the **Reactive Omni Buildathon** (**Every Second Counts** track) — autonomous **0–2 second** anomaly detection and cross-chain contagion protection across **Base Sepolia (`84532`) ↔ Reactive Lasna (`5318007`)**.
+[![Live Production](https://img.shields.io/badge/Live_Production-Expo_EAS_Hosting-22c55e?style=flat-square)](https://omnibreaker-omni.expo.app)
+[![Reactive Omni](https://img.shields.io/badge/Reactive_Network-Lasna_5318007-ff6b35?style=flat-square)](https://lasna.reactscan.net/address/0x245E7bf2a817a0aD0BA47364EE4C4E3D05A57241)
+[![Solidity](https://img.shields.io/badge/Solidity-0.8.29-363636?style=flat-square)](#reproducible-local-setup--verification)
+[![Hardhat Tests](https://img.shields.io/badge/Hardhat_Tests-5%2F5_Passing-16a34a?style=flat-square)](#reproducible-local-setup--verification)
+[![Strict Audits](https://img.shields.io/badge/Security_%26_UI_Audits-0_Findings-0ea5e9?style=flat-square)](#automated-security-ui--brand-audits)
+[![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg?style=flat-square)](./LICENSE)
 
-- **Live Interactive Demo (Expo EAS Hosting):** [https://omnibreaker-omni.expo.app](https://omnibreaker-omni.expo.app)
-- **Public Repository:** [https://github.com/AdminNull0/omnibreaker-reactive-omni](https://github.com/AdminNull0/omnibreaker-reactive-omni)
+> Built for the **Reactive Omni Buildathon** (**Every Second Counts** track) — autonomous **0–2 second** anomaly detection and cross-chain contagion protection across **Base Sepolia (`84532`) ↔ Reactive Lasna (`5318007`)**, with zero off-chain keepers and zero simulated metrics.
+
+- **Live Production Console (Expo EAS Hosting):** [https://omnibreaker-omni.expo.app](https://omnibreaker-omni.expo.app)
+- **Public GitHub Repository:** [https://github.com/AdminNull0/omnibreaker-reactive-omni](https://github.com/AdminNull0/omnibreaker-reactive-omni)
 - **GitHub Pages Mirror:** [https://adminnull0.github.io/omnibreaker-reactive-omni/](https://adminnull0.github.io/omnibreaker-reactive-omni/)
+- **Documentation & Subtitles:** [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/DEMO_SCRIPT.md`](./docs/DEMO_SCRIPT.md) · [`docs/omnibreaker-demo.srt`](./docs/omnibreaker-demo.srt)
+
+---
+
+## Production Console & Interactive Proof Previews
+
+| Live Telemetry, EWMA Chart & 3-Chain Pipeline | Wallet-Free Interactive On-Chain Walkthrough (`RED` Proof) |
+| :---: | :---: |
+| [![OmniBreaker Live Production Console](./docs/screenshots/01-live-production-hero.png)](https://omnibreaker-omni.expo.app) | [![OmniBreaker Interactive Proof Walkthrough](./docs/screenshots/02-walkthrough-proof.png)](https://omnibreaker-omni.expo.app) |
 
 ---
 
 ## Why OmniBreaker?
 When a liquidity drain or flash-crash hits a primary AMM pool on a 200ms rollup like Base Sepolia, off-chain multisigs and keeper bots react too slowly—after downstream vaults have already been drained.
 
-**OmniBreaker** replaces off-chain keepers with a **stateful Reactive Smart Contract** (`OmniBreakerReactive`) running natively on **Reactive Omni (`5318007`)**:
-1. **Origin (`Base Sepolia · 84532`):** `OmniPool` (a real constant-product `x*y=k` AMM with `OmniToken.claimFaucet()` so judges can mint test tokens directly from MetaMask) emits `PoolStateUpdated` using `block.timestamp` (compliant with Base Sepolia's 200ms block cadence).
+**OmniBreaker** replaces off-chain keepers with a **stateful Reactive Smart Contract** ([`OmniBreakerReactive.sol`](./contracts/contracts/OmniBreakerReactive.sol)) running natively on **Reactive Omni (`5318007`)**:
+1. **Origin (`Base Sepolia · 84532`):** [`OmniPool.sol`](./contracts/contracts/OmniPool.sol) (a real constant-product `x*y=k` AMM with public [`OmniToken.claimFaucet()`](./contracts/contracts/OmniToken.sol) so judges can mint test tokens directly from MetaMask) emits `PoolStateUpdated` using `block.timestamp` (compliant with Base Sepolia's 200ms block cadence).
 2. **Reactive Brain (`Reactive Lasna · 5318007`):** `OmniBreakerReactive` (inheriting `AbstractReactive` from `Reactive-Network/reactive-lib-omni`) listens via `SYSTEM` (`0x8888888888888888888888888888888888888888`), maintains a **flash-crash poison-resistant EWMA** and **timestamp-normalized velocity engine**, and dispatches `SYSTEM.requestCallbackV_1_0(...)` on state transitions.
-3. **Destination Shield (`Base Sepolia · 84532`):** `ContagionShieldVault` (inheriting `AbstractCallback` with dual `onlyServiceProvider` + `onlyCallbackSender` authentication and monotonic `reactionSeq` replay protection) enforces tiered capital controls:
+3. **Destination Shield (`Base Sepolia · 84532`):** [`ContagionShieldVault.sol`](./contracts/contracts/ContagionShieldVault.sol) (inheriting `AbstractCallback` with dual `onlyServiceProvider` + `onlyCallbackSender` authentication and monotonic `reactionSeq` replay protection) enforces tiered capital controls:
    - **`GREEN (0)`:** `100%` max withdrawal per tx, `0.10%` (`10 bps`) exit fee.
    - **`AMBER (1)`:** `20%` (`2000 bps`) max withdrawal per tx, `1.50%` (`150 bps`) exit fee.
    - **`RED (2)`:** Hard circuit break (`CircuitBreakerActive()` reverts all withdrawals); EWMA stops updating so flash shocks never poison the baseline.
@@ -59,6 +75,36 @@ flowchart LR
 
 ---
 
+## Repository Structure
+```text
+├── contracts/
+│   ├── contracts/
+│   │   ├── OmniToken.sol                 # Faucet-enabled test ERC-20 (oETH / oUSD)
+│   │   ├── OmniPool.sol                  # Constant-product AMM emitting PoolStateUpdated
+│   │   ├── OmniBreakerReactive.sol       # Stateful Reactive Lasna EWMA + hysteresis brain
+│   │   ├── ContagionShieldVault.sol      # Dual-authenticated Base Sepolia shield vault
+│   │   └── reactive-lib-omni/            # Official Reactive Network AbstractReactive / AbstractCallback
+│   ├── scripts/                          # deploy-local, deploy-testnet, fund-lasna, prove-loop
+│   ├── test/OmniBreaker.test.cjs         # Full 5-case Hardhat end-to-end lifecycle & security suite
+│   └── deployments/testnet.json          # Live Base Sepolia & Reactive Lasna manifest
+├── web/
+│   ├── src/
+│   │   ├── App.tsx                       # Live RPC telemetry console + wallet actions + audit ledger
+│   │   ├── components/                   # TelemetryChart, SignalFlowRail, LiveProofStepper, CommandPalette, BrandMark
+│   │   └── lib/                          # Chain configs, contract ABIs, live viem readContract telemetry
+│   └── public/deployments/testnet.json   # Frontend deployment manifest mirror
+├── docs/
+│   ├── ARCHITECTURE.md                   # Technical architecture & cut-line decisions
+│   ├── DEMO_SCRIPT.md                    # Scene-by-scene 1080p walkthrough script
+│   ├── omnibreaker-demo.srt              # Word-synced English subtitles
+│   └── screenshots/                      # Captured live production screenshots
+├── .github/workflows/pages.yml           # Automated GitHub Pages deployment
+├── LICENSE                               # MIT License
+└── package.json                          # Workspace scripts (install:all, test, build, dev)
+```
+
+---
+
 ## Reproducible Local Setup & Verification
 
 ### 1. Install & Run Smart Contract Tests
@@ -68,7 +114,7 @@ npm test
 ```
 **Observed verification output:**
 - Compiled `14` Solidity `0.8.29` files (`evm target: paris`).
-- `OmniBreaker End-to-End Reactive Omni Suite`: **5 passing (2s)** covering `SYSTEM` `0x8888...8888` subscription + EWMA initialization, `GREEN → AMBER → RED → AMBER → GREEN` escalation/recovery + `ExceedsAmberWithdrawCap`/`CircuitBreakerActive`, unauthorized caller/spoofed reactive sender/replay protection, `_coverDebt()` settlement, and public `claimFaucet()` cap checks.
+- `OmniBreaker End-to-End Reactive Omni Suite`: **5 passing** covering `SYSTEM` `0x8888...8888` subscription + EWMA initialization, `GREEN → AMBER → RED → AMBER → GREEN` escalation/recovery + `ExceedsAmberWithdrawCap`/`CircuitBreakerActive`, unauthorized caller/spoofed reactive sender/replay protection, `_coverDebt()` settlement, and public `claimFaucet()` cap checks.
 
 ### 2. Build & Run the Telemetry Console
 ```bash
@@ -91,5 +137,8 @@ npm run prove:loop
 - `ui_audit.py --strict` (`app/web/`): `CRITICAL=0 HIGH=0 MEDIUM=0 LOW=0 INFO=0` (exit `0`).
 - `brand_svg_audit.py --strict` (`app/web/`): `CRITICAL=0 HIGH=0 MEDIUM=0 LOW=0 INFO=0` (exit `0`).
 
+## Open-Source Stack
+- Reactive Network (`Reactive-Network/reactive-lib-omni`), Hardhat, OpenZeppelin-style patterns, Vite, React, TypeScript, Tailwind CSS, `viem`, `lucide-react`.
+
 ## License
-MIT
+Released under the [MIT License](./LICENSE).
