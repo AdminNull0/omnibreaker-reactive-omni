@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="OmniBreaker logo">
+  <title>OmniBreaker</title>
+  <style>
+    .ob-frame { fill: oklch(0.16 0.015 260); stroke: oklch(0.66 0.17 45); }
+    .ob-bolt { fill: oklch(0.95 0.01 90); }
+    .ob-arc { stroke: oklch(0.66 0.17 45); }
+    @media (prefers-color-scheme: light) {
+      .ob-frame { fill: oklch(0.97 0.005 90); stroke: oklch(0.55 0.18 40); }
+      .ob-bolt { fill: oklch(0.18 0.015 260); }
+      .ob-arc { stroke: oklch(0.55 0.18 40); }
+    }
+  </style>
+  <rect class="ob-frame" x="2" y="2" width="28" height="28" rx="6" stroke-width="1.75" />
+  <path class="ob-arc" d="M8 10.5A9.5 9.5 0 0 1 24 10.5" fill="none" stroke-width="1.75" stroke-linecap="round" />
+  <path class="ob-bolt" d="M17.5 8.5L11.5 17H16L14.5 23.5L20.5 15H16L17.5 8.5Z" />
+</svg>

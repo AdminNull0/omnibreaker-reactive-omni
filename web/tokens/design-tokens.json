@@ -1,0 +1,48 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "primitive": {
+    "color": {
+      "obsidian-950": { "$type": "color", "$value": "oklch(0.13 0.012 260)", "$description": "Deep obsidian canvas" },
+      "obsidian-900": { "$type": "color", "$value": "oklch(0.17 0.013 260)", "$description": "Elevated panel surface" },
+      "obsidian-850": { "$type": "color", "$value": "oklch(0.21 0.014 260)", "$description": "Interactive nested card surface" },
+      "obsidian-700": { "$type": "color", "$value": "oklch(0.30 0.014 260)", "$description": "Subtle hairline border" },
+      "ink-100": { "$type": "color", "$value": "oklch(0.95 0.008 90)", "$description": "Primary crisp foreground" },
+      "ink-300": { "$type": "color", "$value": "oklch(0.76 0.012 260)", "$description": "Secondary metadata ink" },
+      "ink-500": { "$type": "color", "$value": "oklch(0.58 0.014 260)", "$description": "Muted caption ink" },
+      "signal-vermilion": { "$type": "color", "$value": "oklch(0.68 0.17 45)", "$description": "Primary Swiss industrial accent" },
+      "status-green": { "$type": "color", "$value": "oklch(0.72 0.17 152)", "$description": "Nominal GREEN posture" },
+      "status-amber": { "$type": "color", "$value": "oklch(0.78 0.16 78)", "$description": "Guarded AMBER posture" },
+      "status-red": { "$type": "color", "$value": "oklch(0.64 0.21 25)", "$description": "Frozen RED circuit break" }
+    },
+    "radius": {
+      "outer": { "$type": "dimension", "$value": "12px", "$description": "Outer container radius" },
+      "inner": { "$type": "dimension", "$value": "8px", "$description": "Nested child radius <= parent" },
+      "pill": { "$type": "dimension", "$value": "6px", "$description": "Compact badge radius" }
+    }
+  },
+  "semantic": {
+    "surface": {
+      "canvas": { "$type": "color", "$value": "{primitive.color.obsidian-950}", "$description": "Root background" },
+      "panel": { "$type": "color", "$value": "{primitive.color.obsidian-900}", "$description": "Primary card layer" },
+      "recessed": { "$type": "color", "$value": "{primitive.color.obsidian-850}", "$description": "Sub-panel and input field" }
+    },
+    "text": {
+      "primary": { "$type": "color", "$value": "{primitive.color.ink-100}", "$description": "High-contrast body ink" },
+      "secondary": { "$type": "color", "$value": "{primitive.color.ink-300}", "$description": "Label and header ink" },
+      "muted": { "$type": "color", "$value": "{primitive.color.ink-500}", "$description": "Tertiary technical metadata" }
+    },
+    "border": {
+      "subtle": { "$type": "color", "$value": "{primitive.color.obsidian-700}", "$description": "1px hairline divider" }
+    },
+    "accent": {
+      "primary": { "$type": "color", "$value": "{primitive.color.signal-vermilion}", "$description": "Single Swiss industrial accent" }
+    }
+  },
+  "component": {
+    "breaker": {
+      "green": { "$type": "color", "$value": "{primitive.color.status-green}", "$description": "GREEN state indicator" },
+      "amber": { "$type": "color", "$value": "{primitive.color.status-amber}", "$description": "AMBER state indicator" },
+      "red": { "$type": "color", "$value": "{primitive.color.status-red}", "$description": "RED state indicator" }
+    }
+  }
+}

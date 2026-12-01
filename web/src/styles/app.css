@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--ob-surface-canvas);
+    color: var(--ob-text-primary);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-padding-top: calc(var(--ob-header-height) + 1rem);
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--ob-surface-canvas);
+    color: var(--ob-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--ob-header-height) + 1rem);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ob-accent);
+    outline-offset: 2px;
+  }
+}
+
+.ob-panel {
+  background-color: var(--ob-surface-panel);
+  border: 1px solid var(--ob-border-subtle);
+  border-radius: var(--ob-radius-outer);
+}
+
+.ob-subpanel {
+  background-color: var(--ob-surface-recessed);
+  border: 1px solid var(--ob-border-subtle);
+  border-radius: var(--ob-radius-inner);
+}
+
+.ob-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ob-interactive {
+  transition-property: transform, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ob-interactive:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ob-interactive:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ob-grid-bg {
+  background-image:
+    linear-gradient(180deg, color-mix(in oklch, var(--ob-border-subtle) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--ob-border-subtle) 22%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes ob-signal-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.ob-pulse-dot {
+  animation: ob-signal-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-interactive,
+  .ob-interactive:hover:not(:disabled),
+  .ob-pulse-dot {
+    transition: none;
+    transform: none;
+    animation: none;
+  }
+}

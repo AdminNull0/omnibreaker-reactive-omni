@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/brandmark.tsx","./src/components/commandpalette.tsx","./src/components/liveproofstepper.tsx","./src/components/signalflowrail.tsx","./src/components/telemetrychart.tsx","./src/lib/abis.ts","./src/lib/chains.ts","./src/lib/telemetry.ts"],"version":"5.9.3"}

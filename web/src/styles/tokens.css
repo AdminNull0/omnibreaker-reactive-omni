@@ -1,0 +1,34 @@
+:root {
+  color-scheme: dark;
+
+  /* 3-Tier W3C DTCG 2025.10 Token Mapping (OKLCH) */
+  --ob-surface-canvas: oklch(0.13 0.012 260);
+  --ob-surface-panel: oklch(0.17 0.013 260);
+  --ob-surface-recessed: oklch(0.21 0.014 260);
+
+  --ob-text-primary: oklch(0.95 0.008 90);
+  --ob-text-secondary: oklch(0.76 0.012 260);
+  --ob-text-muted: oklch(0.58 0.014 260);
+
+  --ob-border-subtle: oklch(0.29 0.014 260);
+  --ob-border-strong: oklch(0.39 0.016 260);
+
+  --ob-accent: oklch(0.68 0.17 45);
+  --ob-accent-tint: color-mix(in oklch, var(--ob-accent) 16%, transparent);
+
+  --ob-green: oklch(0.72 0.17 152);
+  --ob-green-tint: color-mix(in oklch, var(--ob-green) 14%, transparent);
+
+  --ob-amber: oklch(0.78 0.16 78);
+  --ob-amber-tint: color-mix(in oklch, var(--ob-amber) 14%, transparent);
+
+  --ob-red: oklch(0.64 0.21 25);
+  --ob-red-tint: color-mix(in oklch, var(--ob-red) 16%, transparent);
+
+  /* Concentric Radii: child <= parent */
+  --ob-radius-outer: 12px;
+  --ob-radius-inner: 8px;
+  --ob-radius-pill: 6px;
+
+  --ob-header-height: 4.5rem;
+}

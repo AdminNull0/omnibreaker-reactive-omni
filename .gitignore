@@ -1,0 +1,20 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build Artifacts
+node_modules/
+contracts/node_modules/
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Local ephemeral state
+contracts/deployments/local.json
+web/public/deployments/local.json
+*.log
+.DS_Store

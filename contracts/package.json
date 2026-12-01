@@ -1,0 +1,23 @@
+{
+  "name": "omnibreaker-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "fund:lasna": "node scripts/fund-lasna.mjs",
+    "deploy:testnet": "node scripts/deploy-testnet.mjs",
+    "prove:loop": "node scripts/prove-loop.mjs",
+    "deploy:local": "node scripts/deploy-local.mjs"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "chai": "^4.5.0",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.5",
+    "hardhat": "^2.22.19"
+  },
+  "dependencies": {
+    "viem": "^2.23.0"
+  }
+}

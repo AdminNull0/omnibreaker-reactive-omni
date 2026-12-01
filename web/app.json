@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "OmniBreaker",
+    "slug": "omnibreaker-reactive",
+    "owner": "admin.null0",
+    "extra": {
+      "eas": {
+        "projectId": "a538d3cd-c1bb-451b-b906-6ba3a5dfe824"
+      }
+    }
+  }
+}

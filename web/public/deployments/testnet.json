@@ -1,0 +1,127 @@
+{
+  "mode": "testnet",
+  "deployedAt": "2026-12-01T21:00:15.645Z",
+  "chains": {
+    "origin": {
+      "chainId": 84532,
+      "name": "Base Sepolia",
+      "rpcUrl": "https://sepolia.base.org",
+      "explorerUrl": "https://sepolia.basescan.org"
+    },
+    "reactive": {
+      "chainId": 5318007,
+      "name": "Reactive Lasna",
+      "rpcUrl": "https://lasna-rpc.rnk.dev/",
+      "explorerUrl": "https://lasna.reactscan.net",
+      "systemContract": "0x8888888888888888888888888888888888888888"
+    },
+    "destination": {
+      "chainId": 84532,
+      "name": "Base Sepolia",
+      "rpcUrl": "https://sepolia.base.org",
+      "explorerUrl": "https://sepolia.basescan.org",
+      "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+    }
+  },
+  "contracts": {
+    "tokenA": "0x63876077502b8b47760dc78d3201237B13516244",
+    "tokenB": "0xE1d31A65a39Fca63ebc68c19d020650Aaa7a2403",
+    "omniPool": "0xd0c46022aEF90aB526C2e054eFD82209b7366818",
+    "omniBreakerReactive": "0x245E7bf2a817a0aD0BA47364EE4C4E3D05A57241",
+    "contagionShieldVault": "0xE11a6A6aA51E2F7A00f7a8Fb9CD217565aC4fbd4"
+  },
+  "transactions": {
+    "fundLasnaReservesTx": "0xf47c2b98f698d737d85eb661a17ad47d34e6afd3a0d46e6de441f29f1d924d11",
+    "fundProxyReservesTx": "0xd2bbac241da7b2ac351477589d3f7f137de308335b0f89b9425a0080e22033d0",
+    "seedPoolTx": "0x569c81afe74f0a5682b5772083a87548d9704e90cb39d8f40e509d122d6a5742",
+    "seedVaultTx": "0x4bfe0b52e52d6146b67520d8aeebccf8670e43c36996784fc3fca20091802ad3",
+    "subscribeTx": "0x4a16306a571e18c1c9bfc3fd9421665baecd7a5cc594930e5e965e506ad87aea",
+    "proofSwaps": [
+      {
+        "label": "Baseline Swap (GREEN)",
+        "originTxHash": "0x6d2a088f29656ff6e697c3dad85176d408004deeb74a5d559f669643c0d14be8"
+      },
+      {
+        "label": "Moderate Swap (AMBER)",
+        "originTxHash": "0x268fabd023a81668ef843c6b5625c828f9b5bae6ebaa884f2e17b07d18747f25"
+      },
+      {
+        "label": "35% Liquidity Drain (RED)",
+        "originTxHash": "0xfbebaa32ed054727fbd13db5364bc846799027b20de8f673d5c1a7172764443e"
+      },
+      {
+        "label": "Rebalance Healthy #1",
+        "originTxHash": "0xbd6375c4aa9315a4f552733b995ccbc45186f9402756bf80bf8fef00e7aae603"
+      },
+      {
+        "label": "Healthy Tick #2 (RED -> AMBER)",
+        "originTxHash": "0xb37c94163418788d21b3cd971483384ddfbae9c9239114310c717bd7a289c82a"
+      },
+      {
+        "label": "Healthy Tick #3",
+        "originTxHash": "0xa83ae03fd1794e119c999cd0d6b291037fff807040e9d5f4e805c56708fc375c"
+      },
+      {
+        "label": "Healthy Tick #4 (AMBER -> GREEN)",
+        "originTxHash": "0x1fd04c274367122077d00d3791abb14941d2040608d04b38a144733b9181a6b0"
+      }
+    ],
+    "reactiveCallbackLogs": [
+      {
+        "txHash": "0x3a6e214be63e0289e4dd84b6a7231b97e44027246bb550e246cde565ae4c0c6d",
+        "reactionSeq": "1",
+        "newTier": 1,
+        "deviationBps": "478"
+      },
+      {
+        "txHash": "0xedc91c44467618dce0cc44c28251ad5e1a60405deae43d5c6e072fd8193d5d80",
+        "reactionSeq": "2",
+        "newTier": 2,
+        "deviationBps": "386"
+      },
+      {
+        "txHash": "0x7088c4363e71acb28235baeb7697cf6de1b1d75a3333882047c65ce41e670501",
+        "reactionSeq": "3",
+        "newTier": 1,
+        "deviationBps": "14"
+      },
+      {
+        "txHash": "0x8565ace9b5ea50c67a03a3a65561e9284ef1d6a691f2e72c2e0a281cd6d94a3f",
+        "reactionSeq": "4",
+        "newTier": 0,
+        "deviationBps": "12"
+      }
+    ],
+    "destinationPostureLogs": [
+      {
+        "txHash": "0x2e75b3d7d94363db9a51c68cc2373a2f92b0f5ded9465e8e7f0e38e0d06a0d67",
+        "reactionSeq": "1",
+        "tier": 1,
+        "latencySeconds": "0"
+      },
+      {
+        "txHash": "0x1f7dc96bbf3ed57055c53fb501d93f3ecfc194f9160c4fd0cf905cfdc03092bb",
+        "reactionSeq": "2",
+        "tier": 2,
+        "latencySeconds": "1"
+      },
+      {
+        "txHash": "0xda1f33893d02e91121d3e5d4f0e182adb19b534b862e58428993c408659b730c",
+        "reactionSeq": "3",
+        "tier": 1,
+        "latencySeconds": "2"
+      },
+      {
+        "txHash": "0x488dc0b02a9ba10f079284c479a2145e55510678125e32306097f980200f5f08",
+        "reactionSeq": "4",
+        "tier": 0,
+        "latencySeconds": "1"
+      }
+    ]
+  },
+  "summary": {
+    "totalReactions": "7",
+    "totalCallbacks": "4",
+    "ewmaPriceE18": "1960315060076601622730"
+  }
+}
