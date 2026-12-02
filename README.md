@@ -5,6 +5,7 @@
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.29-363636?style=flat-square)](#reproducible-local-setup--verification)
 [![Hardhat Tests](https://img.shields.io/badge/Hardhat_Tests-5%2F5_Passing-16a34a?style=flat-square)](#reproducible-local-setup--verification)
 [![Strict Audits](https://img.shields.io/badge/Security_%26_UI_Audits-0_Findings-0ea5e9?style=flat-square)](#automated-security-ui--brand-audits)
+[![CI](https://github.com/AdminNull0/omnibreaker-reactive-omni/actions/workflows/ci.yml/badge.svg)](https://github.com/AdminNull0/omnibreaker-reactive-omni/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg?style=flat-square)](./LICENSE)
 
 > Built for the **Reactive Omni Buildathon** (**Every Second Counts** track) — autonomous **0–2 second** anomaly detection and cross-chain contagion protection across **Base Sepolia (`84532`) ↔ Reactive Lasna (`5318007`)**, with zero off-chain keepers and zero simulated metrics.
